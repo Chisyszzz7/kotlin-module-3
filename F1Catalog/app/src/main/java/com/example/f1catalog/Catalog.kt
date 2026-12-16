@@ -1,6 +1,5 @@
 package com.example.f1catalog
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -12,7 +11,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.*
@@ -93,7 +91,7 @@ private fun DriverList(selected: Int?, open: (Entry) -> Unit) {
                         Text(entry.description, color = colors.onSurfaceVariant,
                             style = MaterialTheme.typography.bodyMedium)
                     }
-                    Image(painterResource(entry.image), entry.team.chassis,
+                    NumberedCar(entry,
                         Modifier.weight(1f).aspectRatio(4.4f))
                 }
             }
@@ -112,7 +110,7 @@ private fun Details(entry: Entry, back: (() -> Unit)? = null) {
         Text(entry.title, style = MaterialTheme.typography.headlineLarge)
         Surface(shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.surfaceContainerLowest) {
-            Image(painterResource(entry.image), team.chassis,
+            NumberedCar(entry,
                 Modifier.fillMaxWidth().padding(12.dp, 30.dp).aspectRatio(4.4f))
         }
         listOf("Номер" to "№${entry.driver.number}", "Страна" to entry.driver.country,
