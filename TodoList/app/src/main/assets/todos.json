@@ -1,0 +1,5 @@
+[
+  {"id":1,"title":"Купить молоко","description":"Купить два литра молока по дороге домой.","isCompleted":false},
+  {"id":2,"title":"Позвонить маме","description":"Обсудить планы на выходные.","isCompleted":true},
+  {"id":3,"title":"Сделать ДЗ по Android","description":"Проверить переходы между экранами и запустить тесты.","isCompleted":false}
+]
