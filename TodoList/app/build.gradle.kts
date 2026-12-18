@@ -34,8 +34,12 @@ dependencies {
     implementation("com.google.code.gson:gson:2.11.0")
     androidTestImplementation(bom)
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    // Compose UI tests need Espresso's input fix for Android 17 (API 37).
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test:runner:1.6.2")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
+    // The test runner loads Trace from the target APK.
+    debugImplementation("androidx.tracing:tracing:1.1.0")
 }
 android.sourceSets["test"].resources.srcDir("src/main/assets")
