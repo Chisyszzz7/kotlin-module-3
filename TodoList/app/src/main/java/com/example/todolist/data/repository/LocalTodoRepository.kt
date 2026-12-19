@@ -12,6 +12,7 @@ class LocalTodoRepository(
     private val source: TodoJsonDataSource
 ) : TodoRepository {
     private val mutex = Mutex()
+    // Изменения хранятся в памяти. После перезапуска процесса задачи снова загружаются из JSON.
     private var cache: List<TodoItem>? = null
 
     private suspend fun items(): List<TodoItem> =
