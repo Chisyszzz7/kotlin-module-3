@@ -1,36 +1,34 @@
-# Kotlin · Модуль 3
+# Kotlin — модуль 3
 
-В репозитории два проекта Android Studio. Открывать нужно по одной папке с собственным settings.gradle.kts. Для сборки нужны Android SDK Platform 35, Build Tools 35.0.0 и JDK 17 или 21. Gradle 8.11.1 загружается обёрткой при первом запуске. Приложения работают с Android 8.0 (API 26) и новее.
+- **F1Catalog** — каталог пилотов и команд Формулы-1 сезона 2026.
+- **TodoList** — приложение для ведения списка задач.
 
-## F1Catalog · задания 1–6
+## Запуск
 
-В каталоге 22 пилота из 11 команд. В узком окне нажатие на карточку открывает характеристики болида. В широком окне выбранный болид отображается справа. Кнопка «+ Круг» увеличивает счётчик. Для просмотра событий Activity в Logcat введите `tag:F1Lifecycle`.
+1. Открой папку `F1Catalog` или `TodoList` как отдельный проект в Android Studio.
+2. Дождись завершения Gradle Sync.
+3. Выбери Android-эмулятор и нажми **Run**.
 
-Что есть: состав, номера, спортивное гражданство, шасси и название поставщиков силовых установок.
-- [Изображения болидов с сайта Formula 1](https://www.formula1.com/en/teams) показывают общую модель команды. Компонент NumberedCar отрисовывает гоночный номер пилота поверх командной иллюстрации в списке и в деталях. Это схематичная маркировка, а не индивидуальные фотографии. Права на изображения и товарные знаки принадлежат их владельцам.
-- [Exo 2](https://fonts.google.com/specimen/Exo+2) размещён в res/font в двух начертаниях. Лицензия приведена в F1Catalog/OFL.txt.
-- Тема Material 3. Базовый цвет #CD1838 выбран в Material Theme Builder. Используемые роли получены через Material Color Utilities, вариант Tonal Spot с обычным контрастом.
-
-## TodoList · задания 7–8
-
-Три начальные задачи находятся в app/src/main/assets/todos.json. Чекбокс обновляет запись в памяти. Для просмотра описания и статуса нажмите на текст задачи. После полного перезапуска процесса восстанавливаются начальные значения.
-
-- Data читает JSON и хранит изменённые задачи в памяти.
-- Domain содержит модель, интерфейс репозитория и два сценария.
-- Presentation показывает состояние ViewModel через StateFlow и передаёт действия пользователя.
-- Navigation определяет маршруты списка и деталей.
-
-Из папки соответствующего проекта в PowerShell выполните:
+Чтобы собрать отладочную версию из терминала Windows, выполни в папке выбранного проекта:
 
 ```powershell
 .\gradlew.bat assembleDebug
 ```
 
-В папке TodoList выполните следующие команды для двух локальных тестов и трёх UI-тестов. Для второй команды нужен запущенный эмулятор или подключённый Android-смартфон.
+## Тесты TodoList
+
+Выполни команды из папки `TodoList`:
 
 ```powershell
+# Модульные тесты
 .\gradlew.bat testDebugUnitTest
+
+# UI-тесты на запущенном эмуляторе
 .\gradlew.bat connectedDebugAndroidTest
 ```
 
-Отчёты Gradle находятся в app/build/reports/tests/testDebugUnitTest/ и app/build/reports/androidTests/connected/. Если терминал не видит Java, выберите Gradle JDK в настройках Android Studio либо задайте JAVA_HOME для текущего окна PowerShell.
+## Источники и лицензия F1Catalog
+
+- [Formula 1 — пилоты и команды на старте сезона 2026](https://www.formula1.com/en/latest/article/2026-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.3TyLfOUjOwpBKOp3KX1PiS)
+- [FIA — зачёт пилотов и команд за сезон 2026](https://www.fia.com/events/fia-formula-one-world-championship/season-2026/2026-classifications)
+- [OFL.txt — лицензия шрифта](F1Catalog/OFL.txt)
