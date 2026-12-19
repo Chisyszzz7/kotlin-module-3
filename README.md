@@ -5,6 +5,8 @@
 
 ## Запуск
 
+Для сборки нужны JDK 17 и Android SDK Platform 35. Для запуска подойдёт эмулятор с Android 8.0 (API 26) или новее.
+
 1. Открой папку `F1Catalog` или `TodoList` как отдельный проект в Android Studio.
 2. Дождись завершения Gradle Sync.
 3. Выбери Android-эмулятор и нажми **Run**.
