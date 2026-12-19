@@ -20,6 +20,7 @@ fun CatalogApp(width: WindowWidthSizeClass, model: LapViewModel = viewModel()) {
     val nav = rememberNavController()
     var selected by rememberSaveable { mutableIntStateOf(grid.first().driver.number) }
     val current = grid.first { it.driver.number == selected }
+    // На широком экране детали видны рядом со списком, на компактном открываются отдельно.
     val wide = when (width) {
         WindowWidthSizeClass.Compact -> false
         WindowWidthSizeClass.Medium, WindowWidthSizeClass.Expanded -> true
