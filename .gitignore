@@ -10,3 +10,4 @@ build/
 *.aab
 captures/
 .DS_Store
+Thumbs.db
